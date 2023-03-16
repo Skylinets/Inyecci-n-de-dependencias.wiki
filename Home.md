@@ -1,39 +1,13 @@
 
 # Onboarding: Inyección de Dependencias en Kotlin con Ejemplos
-La inyección de dependencias es una técnica de programación que permite la gestión de dependencias de objetos en una aplicación. En Kotlin, esta técnica se puede aplicar de manera sencilla y eficiente a través de algunas librerías de terceros.
+La inyección de dependencias es un patrón de diseño de software que se utiliza en la programación orientada a objetos y en la programación funcional para reducir el acoplamiento entre las distintas partes de un programa.
+
+En esencia, la inyección de dependencias consiste en pasar los objetos o componentes necesarios a un objeto en lugar de que este los cree por sí mismo. De esta manera, un objeto no necesita conocer los detalles de cómo se crean los objetos que necesita para funcionar, lo que lo hace más flexible y fácil de mantener.
 # ¿Qué es la Inyección de Dependencias?
 La inyección de dependencias es una técnica de programación que permite separar la creación de objetos de su uso. Esto significa que no es necesario que un objeto cree a otro para poder utilizarlo, sino que se delega esta tarea a un tercero, conocido como contenedor de dependencias.
 En lugar de instanciar directamente objetos, se definen las dependencias necesarias para una clase y se delega su creación a un contenedor de dependencias. El contenedor se encarga de crear las instancias de los objetos necesarios y de inyectarlos en la clase que los necesita.
 ## Ejemplos de Inyección de Dependencias en Kotlin
 A continuación, se presentan algunos ejemplos de cómo implementar la inyección de dependencias en Kotlin utilizando las librerías Koin y Dagger.
-## Koin
-Koin es una librería de inyección de dependencias para Kotlin que utiliza una sintaxis sencilla y no requiere de anotaciones.
-Para utilizar Koin en un proyecto de Kotlin, primero es necesario agregar la dependencia correspondiente en el archivo Gradle:
-<pre><code class="language-kotlin">
-dependencies {
-    implementation 'org.koin:koin-core:3.0.2'
-}
-</code></pre>
-A continuación, se define el módulo de dependencias en un archivo separado:
-<pre><code class="language-kotlin">
-val myModule = module {
-    single { MyService() }
-    factory { MyViewModel(get()) }
-}
-</code></pre>
-En este ejemplo, se define un módulo con dos dependencias: un servicio (MyService) y un ViewModel (MyViewModel). La dependencia del ViewModel se resuelve automáticamente mediante la función get().
-Finalmente, se inicializa Koin en la aplicación:
-<pre><code class="language-kotlin">
-class MyApp : Application() {
-    override fun onCreate() {
-        super.onCreate()
-        startKoin {
-            modules(myModule)
-        }
-    }
-}
-</code></pre>
-Con esto, se pueden utilizar las dependencias definidas en el módulo en cualquier parte de la aplicación.
 ## Dagger
 Dagger es un framework de inyección de dependencias para aplicaciones Kotlin y Java. La inyección de dependencias es una técnica que se utiliza para mejorar la modularidad y la escalabilidad de las aplicaciones mediante la eliminación de acoplamiento entre componentes.
 
@@ -65,6 +39,38 @@ class MyApp : Application() {
     override fun onCreate() {
         super.onCreate()
         DaggerMyComponent.create().inject(this)
+    }
+}
+</code></pre>
+## Koin
+Koin es una librería de inyección de dependencias para Kotlin que utiliza una sintaxis sencilla y no requiere de anotaciones.
+Con Koin, los desarrolladores pueden definir los objetos y componentes que necesitan sus aplicaciones en un archivo de configuración separado, lo que hace que la aplicación sea más modular y fácil de mantener. Además, Koin utiliza una sintaxis declarativa en lugar de una sintaxis imperativa, lo que hace que sea más fácil de entender y de utilizar.
+<br> 
+En resumen, Koin es un framework de inyección de dependencias simple y fácil de usar para aplicaciones de Kotlin que ayuda a mejorar la modularidad, la mantenibilidad y la calidad del software.
+<br> 
+
+Para utilizar Koin en un proyecto de Kotlin, primero es necesario agregar la dependencia correspondiente en el archivo Gradle:
+<pre><code class="language-kotlin">
+dependencies {
+    implementation 'org.koin:koin-core:3.0.2'
+}
+</code></pre>
+A continuación, se define el módulo de dependencias en un archivo separado:
+<pre><code class="language-kotlin">
+val myModule = module {
+    single { MyService() }
+    factory { MyViewModel(get()) }
+}
+</code></pre>
+En este ejemplo, se define un módulo con dos dependencias: un servicio (MyService) y un ViewModel (MyViewModel). La dependencia del ViewModel se resuelve automáticamente mediante la función get().
+Finalmente, se inicializa Koin en la aplicación:
+<pre><code class="language-kotlin">
+class MyApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        startKoin {
+            modules(myModule)
+        }
     }
 }
 </code></pre>
