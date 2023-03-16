@@ -43,9 +43,9 @@ class MyApp : Application() {
 }
 </code></pre>
 ## Dagger 2
-Dagger 2 y Hilt son dos frameworks de inyección de dependencias para aplicaciones de Android que se utilizan para gestionar la creación y administración de objetos y componentes dentro de una aplicación.
+Dagger 2 y [`Hilt`](https://github.com/Skylinets/Inyecci-n-de-dependencias/wiki/Hilt) son dos frameworks de inyección de dependencias para aplicaciones de Android que se utilizan para gestionar la creación y administración de objetos y componentes dentro de una aplicación.
 
-Aquí te dejo un ejemplo de cómo utilizar Hilt con Dagger 2 en una aplicación de Android:
+Aquí te dejo un ejemplo de cómo utilizar [`Hilt`](https://github.com/Skylinets/Inyecci-n-de-dependencias/wiki/Hilt) con Dagger 2 en una aplicación de Android:
 1. Agregar las dependencias necesarias en el archivo build.gradle del proyecto:
 <pre><code class="language-kotlin">
 dependencies {
