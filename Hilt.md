@@ -1,0 +1,9 @@
+Hilt es un framework de inyección de dependencias para aplicaciones de Android que se utiliza para gestionar la creación y administración de objetos y componentes dentro de una aplicación escrita en Kotlin. Fue creado por Google y está diseñado para simplificar el proceso de inyección de dependencias en aplicaciones de Android.
+
+Hilt se basa en el framework de inyección de dependencias Dagger 2, y utiliza anotaciones para indicar dónde se deben inyectar las dependencias en la aplicación. Además, Hilt ofrece una serie de características adicionales que simplifican la configuración y el uso de Dagger 2 en una aplicación de Android.
+
+Una de las características más destacadas de Hilt es la capacidad de generar automáticamente los componentes de Dagger 2 necesarios para inyectar dependencias en la aplicación. Esto significa que los desarrolladores no tienen que preocuparse por la configuración manual de los componentes, lo que reduce la cantidad de código necesario y hace que la aplicación sea más fácil de mantener.
+
+Otra característica importante de Hilt es la capacidad de integrarse con otras bibliotecas y frameworks de Android, como Room, Retrofit y WorkManager, lo que facilita la configuración de la inyección de dependencias en aplicaciones que utilizan estas bibliotecas.
+
+En resumen, Hilt es un framework de inyección de dependencias diseñado para simplificar el proceso de inyección de dependencias en aplicaciones de Android escritas en Kotlin. Hilt se basa en Dagger 2, pero ofrece características adicionales que facilitan la configuración y el uso de Dagger 2 en una aplicación de Android.
