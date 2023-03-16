@@ -98,7 +98,7 @@ class MyActivity : AppCompatActivity() {
 }
 </code></pre>
 
-En este ejemplo, se utiliza Hilt para inyectar una dependencia llamada "MyDependency" en una actividad de Android. Hilt utiliza Dagger 2 para gestionar la creación y administración de objetos y componentes dentro de la aplicación. El módulo "MyModule" proporciona la implementación concreta de "MyDependency" y se instala en el componente ActivityComponent. La anotación @AndroidEntryPoint en la actividad indica que Hilt debe inyectar las dependencias necesarias en ella.
+En este ejemplo, se utiliza Hilt para inyectar una dependencia llamada "MyDependency" en una actividad de Android. Hilt utiliza Dagger 2 para gestionar la creación y administración de objetos y componentes dentro de la aplicación. El módulo "MyModule" proporciona la implementación concreta de "MyDependency" y se instala en el componente ActivityComponent. La anotación @AndroidEntryPoint en la actividad indica que Hilt debe inyectar las dependencias necesarias en ella. [`Hilt`](https://github.com/Skylinets/Inyecci-n-de-dependencias/wiki/Hilt)
 
 
 ## Koin
