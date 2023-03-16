@@ -42,6 +42,65 @@ class MyApp : Application() {
     }
 }
 </code></pre>
+# Dagger 2
+Dagger 2 y Hilt son dos frameworks de inyección de dependencias para aplicaciones de Android que se utilizan para gestionar la creación y administración de objetos y componentes dentro de una aplicación.
+
+Aquí te dejo un ejemplo de cómo utilizar Hilt con Dagger 2 en una aplicación de Android:
+1. Agregar las dependencias necesarias en el archivo build.gradle del proyecto:
+<pre><code class="language-kotlin">
+dependencies {
+    // Dagger 2
+    implementation 'com.google.dagger:dagger:2.x'
+    annotationProcessor 'com.google.dagger:dagger-compiler:2.x'
+
+    // Hilt
+    implementation 'com.google.dagger:hilt-android:2.x'
+    annotationProcessor 'com.google.dagger:hilt-android-compiler:2.x'
+}
+</code></pre>
+2. Configurar la aplicación para que utilice Hilt en la clase Application:
+<pre><code class="language-kotlin">
+@HiltAndroidApp
+class MyApp : Application() {
+    // ...
+}
+</code></pre>
+
+3. Crear un módulo que proporcione las dependencias necesarias:
+<pre><code class="language-kotlin">
+@Module
+@InstallIn(ActivityComponent::class)
+object MyModule {
+    @Provides
+    fun provideMyDependency(): MyDependency {
+        return MyDependencyImpl()
+    }
+}
+</code></pre>
+4. Utilizar la dependencia en una actividad:
+
+
+
+
+<pre><code class="language-kotlin">
+@AndroidEntryPoint
+class MyActivity : AppCompatActivity() {
+
+    @Inject lateinit var myDependency: MyDependency
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_my)
+
+        // Utilizar la dependencia
+        myDependency.doSomething()
+    }
+}
+</code></pre>
+
+En este ejemplo, se utiliza Hilt para inyectar una dependencia llamada "MyDependency" en una actividad de Android. Hilt utiliza Dagger 2 para gestionar la creación y administración de objetos y componentes dentro de la aplicación. El módulo "MyModule" proporciona la implementación concreta de "MyDependency" y se instala en el componente ActivityComponent. La anotación @AndroidEntryPoint en la actividad indica que Hilt debe inyectar las dependencias necesarias en ella.
+
+
 ## Koin
 Koin es una librería de inyección de dependencias para Kotlin que utiliza una sintaxis sencilla y no requiere de anotaciones.
 Con Koin, los desarrolladores pueden definir los objetos y componentes que necesitan sus aplicaciones en un archivo de configuración separado, lo que hace que la aplicación sea más modular y fácil de mantener. Además, Koin utiliza una sintaxis declarativa en lugar de una sintaxis imperativa, lo que hace que sea más fácil de entender y de utilizar.
