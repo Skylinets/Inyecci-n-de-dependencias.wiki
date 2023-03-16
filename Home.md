@@ -1,5 +1,5 @@
 
-# Onboarding: Inyección de Dependencias en Kotlin con Ejemplos
+# Inyección de Dependencias en Kotlin con Ejemplos
 La inyección de dependencias es un patrón de diseño de software que se utiliza en la programación orientada a objetos y en la programación funcional para reducir el acoplamiento entre las distintas partes de un programa.
 
 En esencia, la inyección de dependencias consiste en pasar los objetos o componentes necesarios a un objeto en lugar de que este los cree por sí mismo. De esta manera, un objeto no necesita conocer los detalles de cómo se crean los objetos que necesita para funcionar, lo que lo hace más flexible y fácil de mantener.
