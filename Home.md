@@ -42,7 +42,7 @@ class MyApp : Application() {
     }
 }
 </code></pre>
-# Dagger 2
+## Dagger 2
 Dagger 2 y Hilt son dos frameworks de inyección de dependencias para aplicaciones de Android que se utilizan para gestionar la creación y administración de objetos y componentes dentro de una aplicación.
 
 Aquí te dejo un ejemplo de cómo utilizar Hilt con Dagger 2 en una aplicación de Android:
