@@ -35,7 +35,11 @@ class MyApp : Application() {
 </code></pre>
 Con esto, se pueden utilizar las dependencias definidas en el módulo en cualquier parte de la aplicación.
 ## Dagger
-Dagger es otra librería de inyección de dependencias para Kotlin que utiliza anotaciones para definir las dependencias.
+Dagger es un framework de inyección de dependencias para aplicaciones Kotlin y Java. La inyección de dependencias es una técnica que se utiliza para mejorar la modularidad y la escalabilidad de las aplicaciones mediante la eliminación de acoplamiento entre componentes.
+
+Dagger utiliza anotaciones y metaprogramación para generar código que realiza la inyección de dependencias de manera automática. Al utilizar Dagger, se definen los objetos y sus dependencias en un grafo de objetos y Dagger se encarga de crear e inyectar las dependencias de manera automática en tiempo de ejecución.
+
+En Kotlin, Dagger se puede utilizar con la misma facilidad que en Java, y existen anotaciones específicas de Kotlin para la definición de componentes y módulos. Dagger es ampliamente utilizado en aplicaciones Android y en otros proyectos de Java y Kotlin debido a su facilidad de uso y la mejora de la modularidad y la escalabilidad que proporciona.
 Para utilizar Dagger en un proyecto de Kotlin, primero es necesario agregar la dependencia correspondiente en el archivo Gradle:
 <pre><code class="language-kotlin">
 dependencies {
